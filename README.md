@@ -1,65 +1,72 @@
-# TrashNet Waste Classification
+# Klasifikace odpadu pomocí datasetu TrashNet
 
-## Project Overview
-This project focuses on classifying waste images into six categories using Deep Learning and Convolutional Neural Networks (CNNs).
+## Přehled projektu
 
-The goal is to compare a CNN model trained from scratch with a pretrained ResNet18 model using transfer learning.
+Tento projekt se zaměřuje na klasifikaci obrázků odpadu do šesti kategorií pomocí metod hlubokého učení (Deep Learning) a konvolučních neuronových sítí (CNN).
+
+Cílem projektu je porovnat vlastní konvoluční neuronovou síť natrénovanou od začátku s předtrénovaným modelem ResNet18 využívajícím transfer learning.
 
 ## Dataset
-The project uses the TrashNet dataset.
 
-The dataset contains six classes:
-- Cardboard
-- Glass
-- Metal
-- Paper
-- Plastic
-- Trash
+Projekt využívá dataset TrashNet.
 
-Total images: 2,527
+Dataset obsahuje šest kategorií:
 
-Dataset split:
-- Training: 1,768 images (70%)
-- Validation: 379 images (15%)
-- Testing: 380 images (15%)
+- Karton (Cardboard)
+- Sklo (Glass)
+- Kov (Metal)
+- Papír (Paper)
+- Plast (Plastic)
+- Směsný odpad (Trash)
 
-## Models
+Celkový počet obrázků: **2 527**
 
-### Model A – Custom CNN
-A convolutional neural network designed and trained from scratch.
+Rozdělení datasetu:
 
-- Three convolutional layers
+- Trénovací množina: 1 768 obrázků (70 %)
+- Validační množina: 379 obrázků (15 %)
+- Testovací množina: 380 obrázků (15 %)
+
+## Použité modely
+
+### Model A – Vlastní CNN
+
+Konvoluční neuronová síť navržená a natrénovaná od začátku.
+
+- Tři konvoluční vrstvy
 - Max pooling
-- Fully connected layers
-- Six output classes
+- Plně propojené vrstvy
+- Šest výstupních tříd
 
-Test accuracy: **67.63%**
+Přesnost na testovací množině: **67,63 %**
 
 ### Model B – ResNet18
-A pretrained ResNet18 model using transfer learning with ImageNet weights.
 
-The model was first trained with a frozen feature extractor and then fine-tuned by unfreezing the final convolutional block.
+Předtrénovaný model ResNet18 využívající váhy získané trénováním na datasetu ImageNet a metodu transfer learning.
 
-Initial test accuracy (frozen model): **83.95%**
+Nejprve byl model trénován se zmrazenými parametry extrakční části. Následně byl proveden fine-tuning, při kterém byla uvolněna poslední konvoluční část sítě (layer4).
 
-## Experiments
+Počáteční přesnost na testovací množině (zmrazený model): **83,95 %**
 
-1. **Hyperparameter tuning:** Compared different learning rates and batch sizes.
-2. **Data augmentation:** Compared training with and without augmentation.
-3. **Fine-tuning:** Compared a frozen ResNet18 with a fine-tuned ResNet18.
+## Experimenty
 
-### Results
+1. **Optimalizace hyperparametrů:** Porovnání různých hodnot learning rate a velikostí batch size.
+2. **Rozšíření dat (Data Augmentation):** Porovnání trénování bez rozšíření dat a s použitím rozšíření dat.
+3. **Fine-tuning:** Porovnání zmrazeného modelu ResNet18 s modelem, u kterého byla uvolněna poslední konvoluční vrstva.
 
-| Experiment | Validation Accuracy |
+### Výsledky
+
+| Experiment | Přesnost na validační množině |
 |---|---:|
-| Frozen ResNet18 | 84.96% ± 0.70% |
-| Fine-tuned ResNet18 | 92.08% ± 0.53% |
+| ResNet18 se zmrazenými parametry | 84,96 % ± 0,70 % |
+| ResNet18 po fine-tuningu | 92,08 % ± 0,53 % |
 
-The results are mean accuracy ± standard deviation over three random seeds (42, 123, 2026).
+Uvedené výsledky představují průměrnou přesnost a směrodatnou odchylku ze tří opakování s různými náhodnými seedy (42, 123 a 2026).
 
-Fine-tuning improved mean validation accuracy by 7.12 percentage points.
+Fine-tuning zvýšil průměrnou přesnost o **7,12 procentního bodu**.
 
-## Technologies
+## Použité technologie
+
 - Python
 - PyTorch
 - Torchvision
@@ -67,18 +74,17 @@ Fine-tuning improved mean validation accuracy by 7.12 percentage points.
 - NumPy
 - Matplotlib
 - Scikit-learn
-- How to Run
 
-Open Semestralni_prace.ipynb in Google Colab.
+## Spuštění projektu
 
-Run the notebook cells in order.
+1. Otevřete soubor `Semestralni_prace.ipynb` v prostředí Google Colab.
+2. Spusťte jednotlivé buňky notebooku postupně.
+3. Dataset se stáhne automaticky.
 
-The dataset is downloaded automatically.
+## Použitý hardware
 
-Hardware
+Experimenty byly provedeny v prostředí Google Colab s využitím grafické karty NVIDIA Tesla T4.
 
-Experiments were performed using Google Colab with an NVIDIA Tesla T4 GPU.
-
-Author
+## Autor
 
 Khantushig Bayarsaikhan
